@@ -32,7 +32,7 @@ export function home() {
       <h1 id="intro-title">Eric Chen<span class="blue">.</span></h1>
       <p class="hero-lead">Astrophysics, instrumentation,<br>and scientific computing.</p>
       <p class="hero-description">I’m a junior studying astrophysics at UC Berkeley. I work on telescope integrated modeling, machine learning for astronomical data, geomagnetic forecasting, and LLM tool integration.</p>
-      <div class="hero-links"><a class="primary-link" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="text-link" href="${escape(profile.gmailComposeUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Compose email in Gmail, opens in a new tab">Email via Gmail <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-links"><a class="primary-link" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="text-link" href="${escape(profile.gmailComposeUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Email ${profile.email} through Gmail, opens in a new tab">${profile.email} <span aria-hidden="true">↗</span></a></div>
       <p class="location">Berkeley, California</p>
     </div>
     <figure class="portrait"><img src="/images/eric-chen.jpg" alt="Eric Chen outside Building 29 at NASA Goddard Space Flight Center" width="4284" height="5712" fetchpriority="high"><figcaption>Outside Building 29 at Goddard Space Flight Center.</figcaption></figure>
@@ -47,8 +47,8 @@ export function home() {
     <div class="section-heading"><div><p class="eyebrow">EXPERIENCE</p><h2 id="experience-title">Where I’ve worked</h2></div><a class="text-link" href="${profile.resume}" target="_blank" rel="noopener noreferrer" aria-label="Full résumé, opens in a new tab">Full résumé <span aria-hidden="true">↗</span></a></div>
     <div class="experience-list">${experience.map(e=>`<article class="experience-row">
       <p class="experience-date">${e.date}</p>
-      <div class="experience-organization"><h3>${e.href ? `<a href="${e.href}">${escape(e.organization)}</a>` : escape(e.organization)}</h3>${e.team?`<p>${escape(e.team)}</p>`:''}${e.state?`<span class="state-label">${e.state}</span>`:''}</div>
-      <div class="experience-description"><h4>${escape(e.role)}</h4><p>${escape(e.description)}</p></div>
+      <div class="experience-organization"><h3>${e.href ? `<a href="${e.href}">${escape(e.organization)}</a>` : escape(e.organization)}</h3>${e.team?`<p>${escape(e.team)}</p>`:''}</div>
+      <div class="experience-description"><h4>${escape(e.role)}</h4>${e.state?`<span class="state-label">${e.state}</span>`:''}</div>
     </article>`).join('')}</div>
   </section>
   <section id="outputs" class="section wrap" aria-labelledby="outputs-title">

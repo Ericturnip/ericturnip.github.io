@@ -55,7 +55,6 @@ export const projects = [
     description: 'Python pipeline that turns PUNCH FITS images into hourly sky maps for UCSD’s 3-D solar-wind reconstructions: median-filter binning, background removal, polarization brightness, and tomography-ready exports.',
     affiliation: 'UC San Diego', year: '2025–2026',
     tags: ['Python', 'FITS', 'Coronal tomography'],
-    externalHref: 'https://github.com/Ericturnip/SolarResearch',
     link: 'https://github.com/Ericturnip/SolarResearch', linkText: 'View on GitHub',
   },
   {
@@ -246,13 +245,13 @@ export const conferences = [
 ];
 
 export const experience = [
-  { date: 'Sep 2026–present', organization: 'Lawrence Berkeley Lab', team: 'Lazuli Space Observatory', role: 'Undergraduate Researcher', description: 'Modeling spacecraft jitter and its effect on image quality and wavefront sensing.', state: 'In progress', href: '/work/lazuli/' },
-  { date: 'Sep 2026–present', organization: 'UC Berkeley', team: 'UltraViolet EXplorer (UVEX)', role: 'Undergraduate Researcher', description: 'Mapping UV transient phase space to find new discovery regions for UVEX.', state: 'In progress', href: '/work/uvex/' },
-  { date: 'Sep 2026–present', organization: 'Space Enterprise at Berkeley', team: '', role: 'Avionics & Simulation Engineer', description: 'Rocket simulation data tools and flight-computer sensor firmware.', state: 'In progress', href: '/work/space-enterprise/' },
-  { date: 'Jun–Aug 2026', organization: 'NASA Goddard', team: 'Roman Space Telescope', role: 'Integrated Modeling Intern', description: 'Simulation monitoring, structural dynamics, and jitter analysis for telescope modeling workflows.', href: '/work/roman/' },
-  { date: 'Oct 2025–present', organization: 'UC San Diego', team: 'Astrophysics research', role: 'Undergraduate Researcher', description: 'Geomagnetic forecasting, solar-wind research, and scientific data pipelines.', state: 'In progress', href: '/work/heliophysics/' },
-  { date: 'Jun–Sep 2025', organization: 'Tsinghua University', team: 'Astrophysics research', role: 'Research Intern', description: 'Began the H I shell detection project, developing a machine-learning pipeline for radio astronomy data.', href: '/work/hi-shells/' },
-  { date: 'Jun–Sep 2025', organization: 'Foxit Software', team: '', role: 'LLM Integration Intern', description: 'Connected language models with APIs and evaluated multistep tool workflows.', href: '/work/foxit/' },
+  { date: 'Sep 2026–present', organization: 'Lawrence Berkeley Lab', team: 'Lazuli Space Observatory', role: 'Undergraduate Researcher', state: 'In progress', href: '/work/lazuli/' },
+  { date: 'Sep 2026–present', organization: 'UC Berkeley', team: 'UltraViolet EXplorer (UVEX)', role: 'Undergraduate Researcher', state: 'In progress', href: '/work/uvex/' },
+  { date: 'Sep 2026–present', organization: 'Space Enterprise at Berkeley', team: '', role: 'Avionics & Simulation Engineer', state: 'In progress', href: '/work/space-enterprise/' },
+  { date: 'Jun–Aug 2026', organization: 'NASA Goddard', team: 'Roman Space Telescope', role: 'Integrated Modeling Intern', href: '/work/roman/' },
+  { date: 'Oct 2025–present', organization: 'UC San Diego', team: 'Astrophysics research', role: 'Undergraduate Researcher', state: 'In progress', href: '/work/heliophysics/' },
+  { date: 'Jun–Sep 2025', organization: 'Tsinghua University', team: 'Astrophysics research', role: 'Research Intern', href: '/work/hi-shells/' },
+  { date: 'Jun–Sep 2025', organization: 'Foxit Software', team: '', role: 'LLM Integration Intern', href: '/work/foxit/' },
 ];
 
 export const repositories = [

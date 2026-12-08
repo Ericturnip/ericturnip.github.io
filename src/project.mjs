@@ -1,5 +1,5 @@
 import { escape } from './layout.mjs';
-import { projects, conferences } from './content.mjs';
+import { projects } from './content.mjs';
 
 const material = (href, label) => `<a class="material-link" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}, opens in a new tab">${label}<span aria-hidden="true">↗</span></a>`;
 const section = (title, content) => `<section class="project-section"><h2>${title}</h2>${content}</section>`;
@@ -42,15 +42,22 @@ const stories = {
     note: 'Research/course-project paper · Draft dated June 23, 2026',
   },
   heliophysics: {
-    intro: 'Working across geomagnetic forecasting, solar-jet research, and the pipelines that make heliospheric observations usable.',
+    intro: 'Forecasting geomagnetic activity up to five days ahead from forecast solar-wind conditions.',
     context: 'UC San Diego · Astrophysics research', date: '2025–present',
-    body: section('Five-day geomagnetic activity forecasting', `<p>Conditions in the solar wind shape geomagnetic activity near Earth. Our UCSD research explores how forecast magnetic-field components, velocity, and density can be used to estimate the Kp index up to five days ahead.</p><p>My work includes neural-network models for geomagnetic forecasting and data pipelines for collecting and processing NASA observations.</p>`)
-      + section('Kp estimation & storm-detection tradeoffs', `<p>The model maps forecast solar-wind drivers to Kp estimates for the corresponding future time. A central aim is to retain the signal of elevated geomagnetic activity across the forecast horizon.</p><p>That requires balancing missed storms against false alarms. A model designed to catch more events can also flag many quiet intervals, so recall alone is not a complete picture of forecast quality. The work treats that precision–recall tradeoff as a scientific question to evaluate, not just a score to maximize.</p>`)
-      + section('Solar jets & the solar wind', `<p>I’m also a co-author on our COSPAR 2026 abstract about solar jets viewed in Parker Solar Probe’s WISPR data. The study asks how much these events contribute to the solar wind’s mass and energy, using observations and three-dimensional reconstruction.</p><p>The first author is Unity Listiak. The abstract is available below, alongside the Kp forecasting abstract led by Bernard Jackson.</p>`)
-      + section('PUNCH image processing for 3-D reconstructions', `<p>I built the pipeline that turns PUNCH Level 3 images into the input for the UCSD group’s time-dependent 3-D reconstructions of the solar wind. It median-bins each image onto a one-degree sky grid to remove leftover starlight, builds hourly composite maps that suppress stray light, reconstructs polarization brightness from the raw polarizer channels, and writes the output for the group’s Fortran tomography code.</p><p>Reconstructions built on these maps have been presented at PUNCH 7, Solar Wind 17, COSPAR, UKSWSE, and ESWW, where I’m a co-author. The code is public in my <em>SolarResearch</em> repository.</p><p><a class="text-link" href="/conferences/">All conference abstracts & presentations <span aria-hidden="true">→</span></a></p>`)
-      + section('AGU Annual Meeting 2026', `<div class="submission-note"><p class="eyebrow">AGU · DECEMBER 2026</p>${conferences.filter(c=>c.conference.startsWith('American Geophysical Union')).map(c=>`<div><h3>${escape(c.title)}</h3><p>${escape(c.authors)}</p><p class="output-status">${escape([c.type, ...c.ids].join(' · '))}</p></div>`).join('')}</div><p><a class="text-link" href="/conferences/">All conference abstracts & presentations <span aria-hidden="true">→</span></a></p>`),
-    resources: material('https://github.com/Ericturnip/kp-index-forecasting', 'Kp forecasting repository · GitHub') + material('/downloads/cospar-2026-kp-forecast.pdf', 'Kp forecast abstract · PDF') + material('/downloads/cospar-2026-solar-jets.pdf', 'Solar jets abstract · PDF') + material('https://github.com/Ericturnip/SolarResearch', 'PUNCH processing code · GitHub'),
-    note: 'COSPAR 2026 abstracts · AGU December 2026 posters',
+    body: section('Five-day geomagnetic activity forecasting', `<p>Conditions in the solar wind shape geomagnetic activity near Earth. Our UCSD research explores how forecast magnetic-field components, velocity, and density can be used to estimate the Kp index up to five days ahead.</p><p>I develop the neural-network models that turn those forecast drivers into Kp estimates.</p>`)
+      + section('Kp estimation & storm-detection tradeoffs', `<p>The model maps forecast solar-wind drivers to Kp estimates for the corresponding future time. A central aim is to retain the signal of elevated geomagnetic activity across the forecast horizon.</p><p>That requires balancing missed storms against false alarms. A model designed to catch more events can also flag many quiet intervals, so recall alone is not a complete picture of forecast quality. The work treats that precision–recall tradeoff as a scientific question to evaluate, not just a score to maximize.</p>`),
+    resources: material('https://github.com/Ericturnip/kp-index-forecasting', 'Kp forecasting repository · GitHub') + material('/downloads/cospar-2026-kp-forecast.pdf', 'Kp forecast abstract · PDF'),
+    note: 'COSPAR 2026 abstract · Oral presentation',
+  },
+  punch: {
+    intro: 'A Python pipeline that turns PUNCH images into the cleaned hourly sky maps used for UCSD’s 3-D reconstructions of the solar wind.',
+    context: 'UC San Diego · Astrophysics research', date: '2025–2026',
+    body: section('From PUNCH images to tomography input', `<p>NASA’s PUNCH mission images the outer corona and the young solar wind through the faint sunlight scattered by solar-wind electrons. Even in its processed Level 3 images, leftover starlight and stray light can swamp that signal.</p><p>The UCSD group reconstructs solar-wind density in three dimensions from many lines of sight at once. Its Fortran tomography code needs clean, regularly gridded sky maps in a fixed-width text format, one map per hour.</p>`)
+      + section('How the pipeline works', `<ol class="method-list"><li><strong>Download.</strong> Fetch PUNCH Level 3 FITS files from NASA for a chosen time range.</li><li><strong>Bin.</strong> Median-filter each image onto a one-degree sky grid, removing leftover stars.</li><li><strong>Composite.</strong> Combine each hour of images into one map that suppresses stray light and features that don’t repeat between frames, keeping each pixel’s value paired with the time it was observed.</li><li><strong>Export.</strong> Write the hourly maps in the fixed-width format the tomography code reads.</li></ol>`)
+      + section('Brightness & polarization products', `<p>The pipeline handles five PUNCH Level 3 products through a shared framework, where each product has its own adapter for reading its files. Adding a new product means writing one adapter rather than a new set of scripts.</p><p>For the raw polarizer images, it reconstructs polarization brightness from the three analyzer channels. Diagnostic tools flag unmasked stray light and stars before maps go downstream.</p>`)
+      + section('Where it is used', `<p>These maps are the PUNCH input to the UCSD group’s time-dependent 3-D reconstructions. Results built on them have been presented at PUNCH 7, Solar Wind 17, COSPAR, UKSWSE, ESWW, and AGU, where I’m a co-author.</p><p><a class="text-link" href="/#conferences">Conference abstracts & presentations <span aria-hidden="true">→</span></a></p>`),
+    resources: material('https://github.com/Ericturnip/SolarResearch', 'Pipeline code · SolarResearch') + material('https://punch.spaceops.swri.org/punch_science_publications.php', 'PUNCH science publications'),
+    note: 'Research software · UC San Diego',
   },
   roman: {
     intro: 'Improving the simulation workflows used to understand how structural behavior affects the Roman Space Telescope’s optical performance.',
@@ -80,8 +87,8 @@ export function projectPage(project) {
   const next = localProjects[(localProjects.indexOf(project) + 1) % localProjects.length];
   return `<div class="wrap project-page">
     <a class="back-link" href="/#work"><span aria-hidden="true">←</span> Selected work</a>
-    <header class="project-header"><p class="eyebrow">${project.category}</p><h1>${escape(project.shortTitle)}</h1><p class="project-intro">${escape(story.intro)}</p><div class="project-meta"><span>${escape(story.context)}</span><span>${story.date}</span></div></header>
+    <header class="project-header"><p class="eyebrow">${project.category}</p><h1>${escape(project.title)}</h1><p class="project-intro">${escape(story.intro)}</p><div class="project-meta"><span>${escape(story.context)}</span><span>${story.date}</span></div></header>
     <div class="project-body"><article class="project-story" aria-label="Project details">${story.body}</article><aside class="project-resources" aria-label="Project materials"><p class="eyebrow">EXPLORE THE WORK</p>${story.resources}<p class="resource-note">${escape(story.note)}</p><ul class="tags" aria-label="Project topics">${project.tags.map(t=>`<li>${escape(t)}</li>`).join('')}</ul></aside></div>
-    <a class="next-project" href="/work/${next.slug}/"><span class="eyebrow">NEXT PROJECT</span><span>${escape(next.shortTitle)} <span aria-hidden="true">↗</span></span></a>
+    <a class="next-project" href="/work/${next.slug}/"><span class="eyebrow">NEXT PROJECT</span><span>${escape(next.title)} <span aria-hidden="true">↗</span></span></a>
   </div>`;
 }

@@ -50,7 +50,7 @@ ${analyticsScript}</head>
   <main id="main">${body}</main>
   <footer class="site-footer wrap">
     <div><a class="footer-name" href="/">Eric Chen</a><p>Astrophysics · Instrumentation · Scientific computing</p></div>
-    <div class="footer-links"><a href="${escape(profile.gmailComposeUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Email ${profile.email} through Gmail, opens in a new tab">${profile.email}</a><a href="${profile.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, opens in a new tab">LinkedIn</a><a href="https://github.com/Ericturnip/ericturnip.github.io" target="_blank" rel="noopener noreferrer" aria-label="Site source on GitHub, opens in a new tab">Site source</a></div>
+    <div class="footer-links"><a href="${escape(profile.gmailComposeUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Email ${profile.email} through Gmail, opens in a new tab">Email</a><a href="${profile.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, opens in a new tab">LinkedIn</a><a href="https://github.com/Ericturnip/ericturnip.github.io" target="_blank" rel="noopener noreferrer" aria-label="Site source on GitHub, opens in a new tab">Site source</a></div>
     <p class="copyright">© 2026 Eric Chen</p>
   </footer>
 </body>

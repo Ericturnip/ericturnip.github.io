@@ -34,10 +34,10 @@ assertNewTab(firstAnchor(html, (tag) => tag.includes('class="pdf-link"'), 'PDF a
 assertNewTab(firstAnchor(html, (tag) => tag.includes('href="/downloads/eric-chen-resume.pdf"'), 'full résumé'), 'full résumé');
 assertNewTab(firstAnchor(roman, (tag) => tag.includes('class="material-link"'), 'project material'), 'project material');
 assertNewTab(firstAnchor(roman, (tag) => tag.includes('Download presentation'), 'presentation action'), 'presentation action');
-assertNewTab(firstAnchor(html, (tag) => tag.includes('href="https://github.com/Ericturnip/SolarResearch"'), 'PUNCH GitHub card'), 'PUNCH GitHub card');
+assertNewTab(firstAnchor(html, (tag) => tag.includes('href="https://github.com/Ericturnip/SolarResearch"'), 'SolarResearch repository'), 'SolarResearch repository');
 assertNewTab(firstAnchor(html, (tag) => tag.includes('aria-label="GitHub profile'), 'GitHub profile'), 'GitHub profile');
 assertNewTab(firstAnchor(html, (tag) => tag.includes('Site source'), 'Site source'), 'Site source');
-assert.match(html, /<footer[\s\S]*beiyuanchen@gmail\.com<\/a>[\s\S]*<\/footer>/, 'footer should show the email address');
+assert.match(html, /<div class="hero-links">[\s\S]*beiyuanchen@gmail\.com <span[\s\S]*<\/div>/, 'hero should show the email address');
 assert.doesNotMatch(firstAnchor(html, (tag) => tag.includes('href="/#work"') || tag.includes('href="#work"'), 'in-page Work navigation'), /target="_blank"/);
 
-console.log('PASS: résumé, document and GitHub links open a new tab; the footer shows the email address; Explore my work and in-page navigation stay in the current tab.');
+console.log('PASS: résumé, document and GitHub links open a new tab; the hero shows the email address; Explore my work and in-page navigation stay in the current tab.');

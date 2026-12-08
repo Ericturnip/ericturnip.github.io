@@ -23,7 +23,7 @@ for (const project of projects.filter(project => !project.externalHref)) {
   const directory = resolve(out, 'work', project.slug);
   await mkdir(directory, { recursive: true });
   await writeFile(resolve(directory, 'index.html'), layout({
-    title: `${project.shortTitle} — Eric Chen`,
+    title: `${project.title} — Eric Chen`,
     description: project.description,
     body: projectPage(project),
     path,
@@ -42,4 +42,4 @@ await writeFile(resolve(out, '404.html'), layout({
   path: '/404.html',
   body: '<section class="wrap not-found"><p class="eyebrow">404 · PAGE NOT FOUND</p><h1>A different direction.</h1><p>This page isn’t here. You can find my projects and research on the homepage.</p><a class="primary-link" href="/">Back to the homepage</a></section>',
 }));
-console.log(`Built 10 HTML pages and supplied assets at ${out}`);
+console.log(`Built 11 HTML pages and supplied assets at ${out}`);
