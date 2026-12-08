@@ -14,7 +14,7 @@ assert.ok(uvex, 'UVEX should appear as a UC Berkeley experience');
 assert.equal(uvex.role, 'Undergraduate Researcher');
 assert.equal(uvex.date, 'Sep 2026–present');
 assert.equal(uvex.state, 'In progress');
-assert.equal(uvex.description, 'Mapping UV transient duration–luminosity phase space from literature data, starting with Swift/UVOT observations of supernovae, to identify underexplored discovery regions for UVEX.');
+assert.equal(uvex.description, 'Mapping UV transient phase space to find new discovery regions for UVEX.');
 
 const seb = experience.find((entry) => entry.organization === 'Space Enterprise at Berkeley');
 assert.equal(seb.role, 'Avionics & Simulation Engineer');

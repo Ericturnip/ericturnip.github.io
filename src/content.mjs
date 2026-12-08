@@ -53,7 +53,7 @@ export const projects = [
     title: 'PUNCH Data Processing for Coronal Tomography',
     shortTitle: 'PUNCH Data Processing',
     description: 'Python pipeline that turns PUNCH FITS images into hourly sky maps for UCSD’s 3-D solar-wind reconstructions: median-filter binning, background removal, polarization brightness, and tomography-ready exports.',
-    affiliation: 'UC San Diego', year: '',
+    affiliation: 'UC San Diego', year: '2025–2026',
     tags: ['Python', 'FITS', 'Coronal tomography'],
     externalHref: 'https://github.com/Ericturnip/SolarResearch',
     link: 'https://github.com/Ericturnip/SolarResearch', linkText: 'View on GitHub',
@@ -63,7 +63,7 @@ export const projects = [
     title: 'U-Net Detection of H I Shells in THINGS Data',
     shortTitle: 'U-Net Detection of H I Shells',
     description: 'Segmentation of H I shell candidates in position–velocity slices, sky-plane candidate aggregation, and statistical analysis of catalog selection effects.',
-    affiliation: 'Tsinghua University / UC San Diego', year: '2025–2026',
+    affiliation: 'Tsinghua University', year: '2025–2026',
     tags: ['PyTorch', 'Radio astronomy', 'Scientific computing'],
     link: '/downloads/hi-shell-detection-2026.pdf', linkText: 'Read the paper',
   },
@@ -104,7 +104,7 @@ export const outputs = [
 ];
 
 // Conference abstracts and talks, in the order Eric listed them (oldest first).
-// Fields: conference, location, date, time, venue, type, session, ids, title, authors, abstract (paragraphs), links.
+// Fields: conference, short (card name), location, date, time, venue, type, session, ids, title, authors, abstract (paragraphs), links.
 const punchArchive = { label: 'PUNCH mission archive', href: 'https://punch.spaceops.swri.org/punch_science_publications.php' };
 const ukswseAbstractBook = { label: 'Official conference abstract book', href: 'https://iop.eventsair.com/ukswse2026/digital-abstract-book' };
 const ipsWebsite = { label: 'Project website', href: 'https://ips.ucsd.edu' };
@@ -115,7 +115,7 @@ const punchAbstract = [
 
 export const conferences = [
   {
-    conference: 'PUNCH 7 Science Meeting', location: '', date: 'May 13, 2026', time: '', venue: '',
+    conference: 'PUNCH 7 Science Meeting', short: 'PUNCH 7', location: '', date: 'May 13, 2026', time: '', venue: '',
     type: 'Oral presentation', session: '', ids: [],
     title: 'UCSD Time-Dependent 3-D High-Resolution Reconstructions Using PUNCH Images: What We Have Done To Date',
     authors: 'Bernard Jackson, Andrew Buffington, Eric Chen, Sam Nasri, Unity Listiak, David Webb',
@@ -127,8 +127,8 @@ export const conferences = [
     ],
   },
   {
-    conference: 'Solar Wind 17', location: 'Bath, United Kingdom', date: 'June 15, 2026', time: '', venue: '',
-    type: '', session: '', ids: [],
+    conference: 'Solar Wind 17', short: 'Solar Wind 17', location: 'Bath, United Kingdom', date: 'June 15, 2026', time: '', venue: '',
+    type: 'Oral presentation', session: '', ids: [],
     title: 'UCSD Time-Dependent 3-D Reconstructions Using PUNCH Wide Field Imager Data',
     authors: 'B. V. Jackson, A. Buffington, E. Chen, S. Nasri, U. Listiak, V. Tattala, D. Webb, C. DeForest, S. Gibson, and the PUNCH Team',
     abstract: punchAbstract,
@@ -138,8 +138,8 @@ export const conferences = [
     ],
   },
   {
-    conference: '46th COSPAR Scientific Assembly', location: 'Florence, Italy', date: 'August 4, 2026', time: '', venue: '',
-    type: '', session: '', ids: [],
+    conference: '46th COSPAR Scientific Assembly', short: 'COSPAR 2026', location: 'Florence, Italy', date: 'August 4, 2026', time: '', venue: '',
+    type: 'Oral presentation', session: '', ids: [],
     title: 'A Contrast Between Thomson Scattering and Interplanetary Scintillation Data Used to Forecast Transient Solar Wind Structures',
     authors: 'B. V. Jackson, A. Buffington, E. Chen, S. Nasri, U. Listiak',
     abstract: [
@@ -152,7 +152,7 @@ export const conferences = [
     ],
   },
   {
-    conference: '46th COSPAR Scientific Assembly', location: 'Florence, Italy', date: 'August 7, 2026', time: '16:20–16:30', venue: '',
+    conference: '46th COSPAR Scientific Assembly', short: 'COSPAR 2026', location: 'Florence, Italy', date: 'August 7, 2026', time: '16:20–16:30', venue: '',
     type: 'Oral presentation', session: 'E2.4 — Solar Jets, CMEs, and Associated EUV Waves',
     ids: ['Presentation ID E2.4-0045-26', 'Abstract tracking ID 40311'],
     title: 'The Search for Solar Jetting in Parker WISPR Data in Order to Determine the Extents of Their Total Composition of the Solar Wind',
@@ -167,7 +167,7 @@ export const conferences = [
     ],
   },
   {
-    conference: '46th COSPAR Scientific Assembly', location: 'Florence, Italy', date: 'August 8, 2026', time: '12:10–12:25', venue: '',
+    conference: '46th COSPAR Scientific Assembly', short: 'COSPAR 2026', location: 'Florence, Italy', date: 'August 8, 2026', time: '12:10–12:25', venue: '',
     type: 'Oral presentation', session: 'D3.7 — Plasma Transport across Magnetospheric Boundaries',
     ids: ['Presentation ID D3.7-0013-26', 'Abstract tracking ID 40193'],
     title: 'A Kp Forecast to Five Days in Advance From Solar Surface Extrapolated GSM Component Fields and Heliospheric-Derived Velocity and Density',
@@ -181,7 +181,7 @@ export const conferences = [
     ],
   },
   {
-    conference: 'UK Space Weather & Space Environment Meeting IV (UKSWSE IV)', location: 'Newcastle upon Tyne, United Kingdom', date: 'September 14, 2026', time: '16:00–17:30', venue: 'CCE — Foyer, Café & Lecture Breakout',
+    conference: 'UK Space Weather & Space Environment Meeting IV (UKSWSE IV)', short: 'UKSWSE IV', location: 'Newcastle upon Tyne, United Kingdom', date: 'September 14, 2026', time: '16:00–17:30', venue: 'CCE — Foyer, Café & Lecture Breakout',
     type: 'Poster presentation', session: '', ids: ['Presentation ID P37'],
     title: 'Whole Sky Visualization of Heliospheric Solar Wind Structure Down to Mesoscale Sizes',
     authors: 'B. Jackson, N. Smith, M. Bracamontes, S. Gocan, E. Chen, S. Nasri, U. Listiak, V. Tattala, B. Pieczynski, G. Mohandas, N. Kolte, T. Yoshino',
@@ -195,7 +195,7 @@ export const conferences = [
     ],
   },
   {
-    conference: 'UK Space Weather & Space Environment Meeting IV (UKSWSE IV)', location: 'Newcastle upon Tyne, United Kingdom', date: 'September 16, 2026', time: '14:00–15:00', venue: 'CCE — TLT 003',
+    conference: 'UK Space Weather & Space Environment Meeting IV (UKSWSE IV)', short: 'UKSWSE IV', location: 'Newcastle upon Tyne, United Kingdom', date: 'September 16, 2026', time: '14:00–15:00', venue: 'CCE — TLT 003',
     type: 'Oral presentation', session: '', ids: [],
     title: 'UK LOFAR and ISEE, Japan IPS Data Used with the NASA PUNCH Wide Field Imager Data for Space Weather Forecasting',
     authors: 'B. Jackson, E. Chen, S. Nasri, U. Listiak, V. Tattala, M. Bisi, R. Fallows, O. Chang, D. Barnes, K. Iwai, K. Fujiki, E. Henley, S. Gonzi, D. Jackson',
@@ -210,7 +210,7 @@ export const conferences = [
     ],
   },
   {
-    conference: 'European Space Weather Week 2026 (ESWW 2026)', location: '', date: 'November 6, 2026', time: '', venue: '',
+    conference: 'European Space Weather Week 2026 (ESWW 2026)', short: 'ESWW 2026', location: '', date: 'November 6, 2026', time: '', venue: '',
     type: 'Oral presentation', session: 'OTH1 — Validation of Space Weather Models, Forecasts, and Services: From Research to Operations', ids: [],
     title: 'Space Weather Forecasting Using NASA PUNCH Wide Field Imager and WIPSS Data',
     authors: 'Bernard Jackson, Eric Chen, Sam Nasri, Unity Listiak, Vishwas Tattala, Kazumasa Iwai, Ken\'ichi Fujiki, Mario Mark Bisi, Richard Fallows, Craig Deforest, Sarah Gibson, Punch Team',
@@ -223,7 +223,7 @@ export const conferences = [
     ],
   },
   {
-    conference: 'American Geophysical Union Annual Meeting 2026 (AGU26)', location: '', date: 'December 2026', time: '', venue: '',
+    conference: 'American Geophysical Union Annual Meeting 2026 (AGU26)', short: 'AGU26', location: '', date: 'December 2026', time: '', venue: '',
     type: 'Poster presentation', session: '', ids: ['Abstract ID 2095467'],
     title: 'Interplanetary Scintillation Data and Thomson Scattering Forecasts of Transient Solar Wind Structures',
     authors: 'Bernard V. Jackson, Unity Listiak, Sam Nasri, Eric Chen, Andrew Buffington, Mario Mark Bisi, David Webb',
@@ -233,7 +233,7 @@ export const conferences = [
     links: [],
   },
   {
-    conference: 'American Geophysical Union Annual Meeting 2026 (AGU26)', location: '', date: 'December 2026', time: '', venue: '',
+    conference: 'American Geophysical Union Annual Meeting 2026 (AGU26)', short: 'AGU26', location: '', date: 'December 2026', time: '', venue: '',
     type: 'Poster presentation', session: '', ids: ['Abstract ID 2095723'],
     title: 'Solar Jets Viewed in Parker WISPR Data and Their Contribution to the Composition of the Solar Wind',
     authors: 'Unity Listiak, Bernard V. Jackson, Alphonse Sterling, Eric Chen',
@@ -246,9 +246,9 @@ export const conferences = [
 ];
 
 export const experience = [
-  { date: 'Sep 2026–present', organization: 'Lawrence Berkeley Lab', team: 'Lazuli Space Observatory', role: 'Undergraduate Researcher', description: 'Modeling spacecraft vibration and how it affects telescope image quality and wavefront sensing, using dLux/JAX optical models to apply measured pointing jitter to simulated star images and analyze reaction-wheel disturbances.', state: 'In progress', href: '/work/lazuli/' },
-  { date: 'Sep 2026–present', organization: 'UC Berkeley', team: 'UltraViolet EXplorer (UVEX)', role: 'Undergraduate Researcher', description: 'Mapping UV transient duration–luminosity phase space from literature data, starting with Swift/UVOT observations of supernovae, to identify underexplored discovery regions for UVEX.', state: 'In progress', href: '/work/uvex/' },
-  { date: 'Sep 2026–present', organization: 'Space Enterprise at Berkeley', team: '', role: 'Avionics & Simulation Engineer', description: 'Built a Python pipeline that extracts RASAero and OpenRocket geometry into a standardized CSV for the team’s 6DOF simulations, and updated the CFC flight-computer firmware to support a new ADC for pressure-transducer data.', state: 'In progress', href: '/work/space-enterprise/' },
+  { date: 'Sep 2026–present', organization: 'Lawrence Berkeley Lab', team: 'Lazuli Space Observatory', role: 'Undergraduate Researcher', description: 'Modeling spacecraft jitter and its effect on image quality and wavefront sensing.', state: 'In progress', href: '/work/lazuli/' },
+  { date: 'Sep 2026–present', organization: 'UC Berkeley', team: 'UltraViolet EXplorer (UVEX)', role: 'Undergraduate Researcher', description: 'Mapping UV transient phase space to find new discovery regions for UVEX.', state: 'In progress', href: '/work/uvex/' },
+  { date: 'Sep 2026–present', organization: 'Space Enterprise at Berkeley', team: '', role: 'Avionics & Simulation Engineer', description: 'Rocket simulation data tools and flight-computer sensor firmware.', state: 'In progress', href: '/work/space-enterprise/' },
   { date: 'Jun–Aug 2026', organization: 'NASA Goddard', team: 'Roman Space Telescope', role: 'Integrated Modeling Intern', description: 'Simulation monitoring, structural dynamics, and jitter analysis for telescope modeling workflows.', href: '/work/roman/' },
   { date: 'Oct 2025–present', organization: 'UC San Diego', team: 'Astrophysics research', role: 'Undergraduate Researcher', description: 'Geomagnetic forecasting, solar-wind research, and scientific data pipelines.', state: 'In progress', href: '/work/heliophysics/' },
   { date: 'Jun–Sep 2025', organization: 'Tsinghua University', team: 'Astrophysics research', role: 'Research Intern', description: 'Began the H I shell detection project, developing a machine-learning pipeline for radio astronomy data.', href: '/work/hi-shells/' },

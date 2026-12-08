@@ -1,4 +1,7 @@
-import { projects, profile, outputs, experience, repositories } from './content.mjs';
+import { projects, profile, outputs, experience, repositories, conferences } from './content.mjs';
+import { authors } from './conferences.mjs';
+
+const HOME_CONFERENCE_COUNT = 4;
 import { escape } from './layout.mjs';
 
 export function projectCards(group) {
@@ -9,6 +12,16 @@ export function projectCards(group) {
     <p class="project-affiliation">${escape(p.affiliation)}${p.year ? ` <span>· ${p.year}</span>` : ''}</p>
     <div class="card-bottom"><ul class="tags" aria-label="Topics">${p.tags.map(t=>`<li>${escape(t)}</li>`).join('')}</ul>
     <a class="text-link" href="${p.externalHref || `/work/${p.slug}/`}"${p.externalHref ? ' target="_blank" rel="noopener noreferrer"' : ''} aria-label="${p.externalHref ? 'View code for' : 'Read about'} ${escape(p.shortTitle)}${p.externalHref ? ', opens in a new tab' : ''}">${p.externalHref ? 'View on GitHub' : 'View project'} <span aria-hidden="true">↗</span></a></div>
+  </article>`).join('');
+}
+
+export function conferenceCards() {
+  return conferences.map((c, i) => ({ c, n: i + 1 })).reverse().slice(0, HOME_CONFERENCE_COUNT).map(({ c, n }) => `<article class="project-card">
+    <div class="card-top"><span class="eyebrow">${escape(c.short)}${c.type ? ` · ${escape(c.type.replace(' presentation', '').toUpperCase())}` : ''}</span><span class="project-number">${String(n).padStart(2, '0')}</span></div>
+    <h3><a href="/conferences/#conference-${n}">${escape(c.title)}</a></h3>
+    <p class="project-description">${authors(c.authors)}</p>
+    <p class="project-affiliation">${escape(c.conference)}<span>${c.location ? ` · ${escape(c.location)}` : ''} · ${escape(c.date)}</span></p>
+    <div class="card-bottom"><span></span><a class="text-link" href="/conferences/#conference-${n}" aria-label="Details and abstract for ${escape(c.title)}">View details <span aria-hidden="true">↗</span></a></div>
   </article>`).join('');
 }
 
@@ -39,12 +52,16 @@ export function home() {
     </article>`).join('')}</div>
   </section>
   <section id="outputs" class="section wrap" aria-labelledby="outputs-title">
-    <div class="section-heading"><div><p class="eyebrow">RESEARCH OUTPUTS</p><h2 id="outputs-title">Papers & presentations</h2></div><a class="text-link" href="/conferences/">Conference abstracts & presentations <span aria-hidden="true">→</span></a></div>
+    <div class="section-heading"><div><p class="eyebrow">RESEARCH OUTPUTS</p><h2 id="outputs-title">Papers & presentations</h2></div></div>
     <div class="output-list">${outputs.map(o=>`<article class="output-row">
       <div class="output-type"><span>${escape(o.type)}</span><p>${escape(o.date)}</p></div>
       <div class="output-content"><h3>${o.href?`<a href="${o.href}">${escape(o.title)}</a>`:escape(o.title)}</h3><p class="output-authors">${escape(o.authors)}</p><p class="output-status">${escape(o.status)}</p></div>
       <div class="output-action">${o.href?`<a class="pdf-link" href="${o.href}" target="_blank" rel="noopener noreferrer" aria-label="${o.format === 'PPTX' ? 'Download PowerPoint' : 'Read PDF'}: ${escape(o.title)}, opens in a new tab">${o.format || 'PDF'} <span aria-hidden="true">↗</span></a>`:'<span class="no-file">Forthcoming</span>'}</div>
     </article>`).join('')}</div>
+  </section>
+  <section id="conferences" class="section wrap" aria-labelledby="conferences-title">
+    <div class="section-heading"><div><p class="eyebrow">CONFERENCES</p><h2 id="conferences-title">Abstracts & presentations</h2></div><a class="text-link" href="/conferences/">All ${conferences.length} contributions <span aria-hidden="true">→</span></a></div>
+    <div class="project-grid">${conferenceCards()}</div>
   </section>
   <section id="about" class="section wrap about-section" aria-labelledby="about-title">
     <div class="about-copy"><p class="eyebrow">ABOUT</p><h2 id="about-title">Background & research interests</h2>
