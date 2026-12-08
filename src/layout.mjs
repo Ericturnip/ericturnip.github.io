@@ -1,4 +1,9 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { profile } from './content.mjs';
+
+// Changes whenever style.css changes, so browsers fetch the new stylesheet instead of a cached one.
+const STYLE_VERSION = createHash('sha256').update(readFileSync(new URL('../public/style.css', import.meta.url))).digest('hex').slice(0, 10);
 
 export const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -31,7 +36,7 @@ export function layout({ title, description, body, path = '/', goatCounterEndpoi
   <meta name="twitter:description" content="${escape(description)}">
   <meta name="twitter:image" content="${escape(profile.shareImage)}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=${STYLE_VERSION}">
 ${analyticsScript}</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
