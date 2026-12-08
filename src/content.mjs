@@ -102,7 +102,7 @@ export const outputs = [
   },
 ];
 
-// Conference abstracts and talks, in the order Eric listed them (oldest first).
+// Conference abstracts and talks, oldest first as Eric numbered them; pages show them newest first.
 // Fields: conference, short (card name), location, date, time, venue, type, session, ids, title, authors, abstract (paragraphs), links.
 const punchArchive = { label: 'PUNCH mission archive', href: 'https://punch.spaceops.swri.org/punch_science_publications.php' };
 const ukswseAbstractBook = { label: 'Official conference abstract book', href: 'https://iop.eventsair.com/ukswse2026/digital-abstract-book' };

@@ -25,6 +25,6 @@ export function conferencesPage() {
   return `<div class="wrap project-page">
     <a class="back-link" href="/#conferences"><span aria-hidden="true">←</span> Conferences</a>
     <header class="project-header"><p class="eyebrow">CONFERENCES</p><h1>Conference abstracts & presentations</h1><p class="project-intro">Abstracts and presentations I’ve co-authored at scientific meetings.</p>${conferences.length ? `<div class="project-meta"><span>${conferences.length} contributions</span><span>${meetings} conferences</span></div>` : ''}</header>
-    <div class="output-list">${conferences.length ? conferences.map(row).join('') : '<p class="empty-state">Entries coming soon.</p>'}</div>
+    <div class="output-list">${conferences.length ? conferences.map(row).reverse().join('') : '<p class="empty-state">Entries coming soon.</p>'}</div>
   </div>`;
 }
