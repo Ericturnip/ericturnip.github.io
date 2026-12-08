@@ -13,7 +13,25 @@ export const profile = {
 
 export const projects = [
   {
-    slug: 'roman', number: '01', group: 'research', category: 'NASA GODDARD · INTEGRATED MODELING',
+    slug: 'lazuli', number: '01', group: 'research', category: 'LAWRENCE BERKELEY LAB · SPACE TELESCOPE MODELING',
+    title: 'Lazuli Space Observatory: Pointing Jitter & Image Quality',
+    shortTitle: 'Lazuli Pointing Jitter & Image Quality',
+    description: 'Applying measured spacecraft pointing jitter to simulated star images in a differentiable optical model, and measuring how it limits image quality and wavefront sensing.',
+    affiliation: 'Lawrence Berkeley Lab', year: '2026–present',
+    tags: ['Python', 'JAX / dLux', 'Optical modeling'],
+    link: null, linkText: 'Ongoing research',
+  },
+  {
+    slug: 'uvex', number: '02', group: 'research', category: 'UC BERKELEY · TIME-DOMAIN ASTRONOMY',
+    title: 'UVEX: Mapping the UV Transient Phase Space',
+    shortTitle: 'UVEX UV Transient Phase Space',
+    description: 'Building Swift/UVOT luminosity–time maps of supernovae from literature catalogs to find the regions of UV transient phase space that UVEX could explore.',
+    affiliation: 'UC Berkeley', year: '2026–present',
+    tags: ['Python', 'Swift/UVOT', 'Supernovae'],
+    link: null, linkText: 'Ongoing research',
+  },
+  {
+    slug: 'roman', number: '03', group: 'research', category: 'NASA GODDARD · INTEGRATED MODELING',
     title: 'Roman Space Telescope: STOP Pipeline & Reaction-Wheel Jitter',
     shortTitle: 'Roman STOP Pipeline & Jitter Analysis',
     description: 'Real-time log streaming for distributed STOP simulations, MATLAB JittTool refactoring, and frequency-response precomputation for faster jitter analysis.',
@@ -22,16 +40,7 @@ export const projects = [
     link: '/downloads/roman-integrated-modeling-slides.pptx', linkText: 'Presentation · PPTX',
   },
   {
-    slug: 'hi-shells', number: '02', group: 'research', category: 'RADIO ASTRONOMY · MACHINE LEARNING',
-    title: 'U-Net Detection of H I Shells in THINGS Data',
-    shortTitle: 'U-Net Detection of H I Shells',
-    description: 'Segmentation of H I shell candidates in position–velocity slices, sky-plane candidate aggregation, and statistical analysis of catalog selection effects.',
-    affiliation: 'Tsinghua University / UC San Diego', year: '2025–2026',
-    tags: ['PyTorch', 'Radio astronomy', 'Scientific computing'],
-    link: '/downloads/hi-shell-detection-2026.pdf', linkText: 'Read the paper',
-  },
-  {
-    slug: 'heliophysics', number: '03', group: 'research', category: 'HELIOPHYSICS · GEOMAGNETIC FORECASTING',
+    slug: 'heliophysics', number: '04', group: 'research', category: 'HELIOPHYSICS · GEOMAGNETIC FORECASTING',
     title: 'Five-Day Kp Forecasting from Solar-Wind Drivers',
     shortTitle: 'Kp Forecasting & Solar-Wind Research',
     description: 'Neural-network Kp estimation from forecast magnetic-field components, solar-wind velocity, and density, with evaluation of storm-detection recall and precision.',
@@ -40,7 +49,7 @@ export const projects = [
     link: '/downloads/cospar-2026-kp-forecast.pdf', linkText: 'Read the abstract',
   },
   {
-    slug: 'punch', number: '04', group: 'research', category: 'HELIOPHYSICS · SCIENTIFIC DATA PROCESSING',
+    slug: 'punch', number: '05', group: 'research', category: 'HELIOPHYSICS · SCIENTIFIC DATA PROCESSING',
     title: 'PUNCH Data Processing for Coronal Tomography',
     shortTitle: 'PUNCH Data Processing',
     description: 'Python pipeline that turns PUNCH FITS images into hourly sky maps for UCSD’s 3-D solar-wind reconstructions: median-filter binning, background removal, polarization brightness, and tomography-ready exports.',
@@ -50,7 +59,25 @@ export const projects = [
     link: 'https://github.com/Ericturnip/SolarResearch', linkText: 'View on GitHub',
   },
   {
-    slug: 'foxit', number: '05', group: 'industry', category: 'FOXIT SOFTWARE · LLM SYSTEMS',
+    slug: 'hi-shells', number: '06', group: 'research', category: 'RADIO ASTRONOMY · MACHINE LEARNING',
+    title: 'U-Net Detection of H I Shells in THINGS Data',
+    shortTitle: 'U-Net Detection of H I Shells',
+    description: 'Segmentation of H I shell candidates in position–velocity slices, sky-plane candidate aggregation, and statistical analysis of catalog selection effects.',
+    affiliation: 'Tsinghua University / UC San Diego', year: '2025–2026',
+    tags: ['PyTorch', 'Radio astronomy', 'Scientific computing'],
+    link: '/downloads/hi-shell-detection-2026.pdf', linkText: 'Read the paper',
+  },
+  {
+    slug: 'space-enterprise', number: '07', group: 'engineering', category: 'SPACE ENTERPRISE AT BERKELEY · AVIONICS & SIMULATION',
+    title: 'Rocket Design Data for Simulations & Flight-Computer Sensing',
+    shortTitle: 'Rocket Simulation Data & Flight-Computer Sensing',
+    description: 'A Python tool that turns OpenRocket and RASAero design files into checked, standardized inputs for 6DOF flight simulations, plus flight-computer firmware for reading pressure transducers through a new ADC.',
+    affiliation: 'Space Enterprise at Berkeley', year: '2026–present',
+    tags: ['Python', 'Embedded C++', 'Rocketry'],
+    link: 'https://github.com/Space-Enterprise-at-Berkeley/eureka', linkText: 'Flight-computer firmware',
+  },
+  {
+    slug: 'foxit', number: '08', group: 'industry', category: 'FOXIT SOFTWARE · LLM SYSTEMS',
     title: 'MCP Integration & Tool-Use Evaluation for Qwen',
     shortTitle: 'MCP Integration & LLM Tool Evaluation',
     description: 'An MCP bridge between Qwen and Foxit APIs, with a local evaluation framework for tool selection and multistep orchestration.',
@@ -219,9 +246,9 @@ export const conferences = [
 ];
 
 export const experience = [
-  { date: 'Sep 2026–present', organization: 'Lawrence Berkeley Lab', team: 'Lazuli Space Observatory', role: 'Undergraduate Researcher', description: 'Modeling spacecraft vibration and how it affects telescope image quality and wavefront sensing, using dLux/JAX optical models to apply measured pointing jitter to simulated star images and analyze reaction-wheel disturbances.', state: 'In progress' },
-  { date: 'Sep 2026–present', organization: 'UC Berkeley', team: 'UltraViolet EXplorer (UVEX)', role: 'Undergraduate Researcher', description: 'Mapping UV transient duration–luminosity phase space from literature data, starting with Swift/UVOT observations of supernovae, to identify underexplored discovery regions for UVEX.', state: 'In progress' },
-  { date: 'Sep 2026–present', organization: 'Space Enterprise at Berkeley', team: '', role: 'Avionics & Simulation Engineer', description: 'Built a Python pipeline that extracts RASAero and OpenRocket geometry into a standardized CSV for the team’s 6DOF simulations, and updated the CFC flight-computer firmware to support a new ADC for pressure-transducer data.', state: 'In progress' },
+  { date: 'Sep 2026–present', organization: 'Lawrence Berkeley Lab', team: 'Lazuli Space Observatory', role: 'Undergraduate Researcher', description: 'Modeling spacecraft vibration and how it affects telescope image quality and wavefront sensing, using dLux/JAX optical models to apply measured pointing jitter to simulated star images and analyze reaction-wheel disturbances.', state: 'In progress', href: '/work/lazuli/' },
+  { date: 'Sep 2026–present', organization: 'UC Berkeley', team: 'UltraViolet EXplorer (UVEX)', role: 'Undergraduate Researcher', description: 'Mapping UV transient duration–luminosity phase space from literature data, starting with Swift/UVOT observations of supernovae, to identify underexplored discovery regions for UVEX.', state: 'In progress', href: '/work/uvex/' },
+  { date: 'Sep 2026–present', organization: 'Space Enterprise at Berkeley', team: '', role: 'Avionics & Simulation Engineer', description: 'Built a Python pipeline that extracts RASAero and OpenRocket geometry into a standardized CSV for the team’s 6DOF simulations, and updated the CFC flight-computer firmware to support a new ADC for pressure-transducer data.', state: 'In progress', href: '/work/space-enterprise/' },
   { date: 'Jun–Aug 2026', organization: 'NASA Goddard', team: 'Roman Space Telescope', role: 'Integrated Modeling Intern', description: 'Simulation monitoring, structural dynamics, and jitter analysis for telescope modeling workflows.', href: '/work/roman/' },
   { date: 'Oct 2025–present', organization: 'UC San Diego', team: 'Astrophysics research', role: 'Undergraduate Researcher', description: 'Geomagnetic forecasting, solar-wind research, and scientific data pipelines.', state: 'In progress', href: '/work/heliophysics/' },
   { date: 'Jun–Sep 2025', organization: 'Tsinghua University', team: 'Astrophysics research', role: 'Research Intern', description: 'Began the H I shell detection project, developing a machine-learning pipeline for radio astronomy data.', href: '/work/hi-shells/' },

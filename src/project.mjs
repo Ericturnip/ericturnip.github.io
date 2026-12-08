@@ -5,6 +5,31 @@ const material = (href, label) => `<a class="material-link" href="${href}" targe
 const section = (title, content) => `<section class="project-section"><h2>${title}</h2>${content}</section>`;
 
 const stories = {
+  lazuli: {
+    intro: 'Studying how spacecraft vibration blurs a space telescope’s star images, and how much that limits the wavefront measurements used to keep its optics aligned.',
+    context: 'Lawrence Berkeley Lab · Lazuli Space Observatory', date: 'September 2026–present',
+    body: section('Pointing jitter & wavefront sensing', `<p>A space telescope never points perfectly still. Reaction wheels and other moving parts make the spacecraft vibrate, so during an exposure each star’s image wanders across the detector and is smeared out.</p><p>That matters twice: it softens image quality, and it blurs the star images that wavefront sensing relies on to measure aberrations in the telescope’s optics.</p>`)
+      + section('Applying measured jitter to simulated images', `<p>I added a jitter module to the team’s differentiable optical model, built with dLux and JAX. It turns measured pointing-jitter time series into blur kernels and applies them to simulated point-spread functions, so the model’s images include realistic spacecraft motion.</p><p>I also added a detector pixel-response model, so that pixel effects and jitter combine in the simulated images, with tests for both modules.</p>`)
+      + section('How much information jitter removes', `<p>With this model, I compare how well wavefront aberrations can be recovered from simulated star fields with and without jitter. Fisher-information forecasts estimate the best achievable precision, and full reconstructions test whether it is reached, including when the jitter is unknown and must be fitted as well.</p><p>The next step is estimating the jitter itself from short guide-star exposures.</p>`),
+    resources: material('/downloads/eric-chen-resume.pdf', 'Experience summary · Résumé PDF'),
+    note: 'Ongoing research · code and results not yet public',
+  },
+  uvex: {
+    intro: 'Mapping where known ultraviolet transients fall in duration and luminosity, to find the parts of that space a new UV survey telescope could open up.',
+    context: 'UC Berkeley · UltraViolet EXplorer (UVEX)', date: 'September 2026–present',
+    body: section('Finding gaps in UV transient phase space', `<p>UVEX is NASA’s upcoming ultraviolet survey telescope. Part of its science case is discovering transients that existing surveys have missed. One way to see where those might be is to plot known events by how bright they get and how long they last, and look for empty regions.</p><p>I’m building that map from literature data, starting with supernovae observed in the ultraviolet by Swift’s UVOT telescope.</p>`)
+      + section('Swift/UVOT luminosity–time maps', `<p>The pipeline combines reduced Swift/UVOT photometry from the SOUSA archive with classifications, distances and first-light estimates from the Flash Spectra Sample. It converts each measurement to luminosity in its native UV filter (UVW2, UVM2 and UVW1) and measures time from each supernova’s estimated explosion or first light, corrected for redshift.</p><p>Every value keeps a record of where it came from. Measurements without a reliable start time or calibration stay in the tables but are left off the plots rather than estimated.</p>`),
+    resources: material('https://pbrown801.github.io/SOUSA/', 'Data source · SOUSA archive') + material('https://github.com/wynnjacobson-galan/Flash_Spectra_Sample', 'Data source · Flash Spectra Sample') + material('/downloads/eric-chen-resume.pdf', 'Experience summary · Résumé PDF'),
+    note: 'Ongoing research · code and results not yet public',
+  },
+  'space-enterprise': {
+    intro: 'Avionics and simulation work for a student rocketry team: getting design data into flight simulations, and sensor data out of the flight computer.',
+    context: 'Space Enterprise at Berkeley · Avionics & Simulation Engineer', date: 'September 2026–present',
+    body: section('Rocket design data for 6DOF simulations', `<p>The team designs its rockets in OpenRocket and RASAero, but its six-degree-of-freedom flight simulation needs the geometry, mass and aerodynamic data in its own input format. Copying values between tools by hand is slow and easy to get wrong.</p><p>I built <em>rocketdata</em>, a Python tool that reads OpenRocket and RASAero design files and motor thrust curves, converts every value to SI units with a note of where it came from, and writes the input files for the 6DOF simulation. Each rocket gets a standard folder, and check commands confirm that a rocket’s source files agree and that its generated inputs are up to date.</p>`)
+      + section('Pressure-transducer readings on the flight computer', `<p>I updated the firmware for the team’s flight computer to support a new analog-to-digital converter for pressure transducers. A dedicated task reads every channel, converts the readings to voltages, and reports them over USB serial, skipping a read safely if the converter stops responding.</p>`),
+    resources: material('https://github.com/Space-Enterprise-at-Berkeley/eureka', 'Flight-computer firmware · GitHub') + material('/downloads/eric-chen-resume.pdf', 'Experience summary · Résumé PDF'),
+    note: 'Student rocketry team · Fall 2026',
+  },
   'hi-shells': {
     intro: 'A machine-learning pipeline for finding expanding H I structures in nearby galaxies, with a closer look at the selection effects behind their catalog labels.',
     context: 'Tsinghua University · UC San Diego', date: '2025–2026',

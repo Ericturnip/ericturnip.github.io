@@ -47,8 +47,8 @@ class Page(HTMLParser):
 
 pages = {p.resolve(): Page(p) for p in ROOT.rglob('*.html')}
 problems = []
-if len(pages) != 7:
-    problems.append(f'Expected homepage, four projects, conferences and 404; got {len(pages)} HTML pages')
+if len(pages) != 10:
+    problems.append(f'Expected homepage, seven projects, conferences and 404; got {len(pages)} HTML pages')
 for path, page in pages.items():
     for label, count in [('h1', page.h1), ('main', page.main), ('title', page.title), ('description', page.description)]:
         if count != 1:
@@ -88,6 +88,7 @@ allowed_files = {
     'downloads/roman-integrated-modeling-slides.pptx',
     'work/hi-shells/index.html', 'work/heliophysics/index.html',
     'work/roman/index.html', 'work/foxit/index.html',
+    'work/lazuli/index.html', 'work/uvex/index.html', 'work/space-enterprise/index.html',
     'conferences/index.html',
 }
 actual_files = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file()}
