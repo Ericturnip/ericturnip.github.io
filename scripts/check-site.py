@@ -39,6 +39,9 @@ class Page(HTMLParser):
                 self.problems.append('Image is missing descriptive alt text')
             if not attrs.get('width') or not attrs.get('height'):
                 self.problems.append('Image is missing intrinsic dimensions')
+        if tag == 'a' and urlsplit(attrs.get('href') or '').scheme in ('http', 'https', 'mailto'):
+            if attrs.get('target') != '_blank' or 'noopener' not in (attrs.get('rel') or ''):
+                self.problems.append(f"Off-site link should open a new tab: {attrs['href']}")
         if tag in ('a', 'link', 'img', 'script'):
             reference = attrs.get('href') if tag in ('a', 'link') else attrs.get('src')
             if reference is not None:
@@ -97,4 +100,4 @@ if actual_files != allowed_files:
 
 if problems:
     raise SystemExit('\n'.join(problems))
-print(f'PASS: {len(pages)} pages, {sum(len(p.references) for p in pages.values())} references, metadata, landmarks, image attributes and {len(actual_files)} allowlisted files.')
+print(f'PASS: {len(pages)} pages, {sum(len(p.references) for p in pages.values())} references, metadata, landmarks, image attributes, new-tab off-site links and {len(actual_files)} allowlisted files.')

@@ -50,7 +50,7 @@ export function home() {
     <div class="about-copy"><p class="eyebrow">ABOUT</p><h2 id="about-title">Background & research interests</h2>
       <p>I transferred to UC Berkeley after two years at UC San Diego and expect to graduate in 2028. I’m interested in astronomical instrumentation and the computational methods used to model instruments and analyze observations.</p>
       <p>I mainly use Python and MATLAB. My projects include radio-astronomy image segmentation, solar-wind data processing, and telescope vibration analysis.</p>
-      <div class="about-contact"><a class="text-link" href="${escape(profile.gmailComposeUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Email ${profile.email} through Gmail, opens in a new tab">${profile.email} <span aria-hidden="true">↗</span></a><a class="text-link" href="${profile.linkedin}">LinkedIn <span aria-hidden="true">↗</span></a></div>
+      <div class="about-contact"><a class="text-link" href="${escape(profile.gmailComposeUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Email ${profile.email} through Gmail, opens in a new tab">${profile.email} <span aria-hidden="true">↗</span></a><a class="text-link" href="${profile.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, opens in a new tab">LinkedIn <span aria-hidden="true">↗</span></a></div>
     </div>
     <aside class="code-aside" aria-labelledby="code-title"><p class="eyebrow">CODE & REPOSITORIES</p><h3 id="code-title">Research code</h3>
       <ul class="repo-list">${repositories.map(r=>`<li><a href="${r.href}" target="_blank" rel="noopener noreferrer" aria-label="${r.name} on GitHub, opens in a new tab">${r.name} <span aria-hidden="true">↗</span></a><p>${escape(r.description)}</p></li>`).join('')}</ul>
