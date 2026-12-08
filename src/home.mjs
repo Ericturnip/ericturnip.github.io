@@ -38,7 +38,7 @@ export function home() {
     </article>`).join('')}</div>
   </section>
   <section id="outputs" class="section wrap" aria-labelledby="outputs-title">
-    <div class="section-heading"><div><p class="eyebrow">RESEARCH OUTPUTS</p><h2 id="outputs-title">Papers, abstracts & presentations</h2></div></div>
+    <div class="section-heading"><div><p class="eyebrow">RESEARCH OUTPUTS</p><h2 id="outputs-title">Papers & presentations</h2></div><a class="text-link" href="/conferences/">Conference abstracts & presentations <span aria-hidden="true">→</span></a></div>
     <div class="output-list">${outputs.map(o=>`<article class="output-row">
       <div class="output-type"><span>${escape(o.type)}</span><p>${escape(o.date)}</p></div>
       <div class="output-content"><h3>${o.href?`<a href="${o.href}">${escape(o.title)}</a>`:escape(o.title)}</h3><p class="output-authors">${escape(o.authors)}</p><p class="output-status">${escape(o.status)}</p></div>
